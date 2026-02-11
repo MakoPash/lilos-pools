@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilo's Pools | Zimbabwe's Premier Pool Architects</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap');
+
+    :root {
+      --pool-blue: #0077be; 
+      --aqua: #40E0D0; 
+      --white: #ffffff;
+      --deep-navy: #001A33;
+    }
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+    
+    html { 
+      scroll-behavior: smooth;
+      height: 100%;
+    }
+    
+    body { 
+      font-family: 'Inter', sans-serif; 
+      color: #1a1a1a; 
+      background-color: #ffffff; 
+      line-height: 1.6;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    main {
+      height: 100%;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* Minimalist Elegant Navbar */
+    .navbar {
+      position: fixed; 
+      width: 100%; 
+      top: 0; 
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      padding: 15px 8%; 
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-img {
+      height: 50px;
+      width: auto;
+    }
+    
+    .logo-text { 
+      font-weight: 800; 
+      font-size: 1.2rem; 
+      color: var(--deep-navy); 
+      letter-spacing: 1px; 
+    }
+    
+    .nav-links { 
+      display: flex; 
+      gap: 40px; 
+      list-style: none; 
+    }
+    
+    .nav-links a { 
+      text-decoration: none; 
+      color: var(--deep-navy); 
+      font-weight: 400; 
+      font-size: 0.8rem; 
+      text-transform: uppercase; 
+      letter-spacing: 2px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    
+    .nav-links a:hover { 
+      color: var(--pool-blue); 
+    }
+
+    /* Elegant Hero Slider Container */
+    .hero-slider { 
+      position: relative; 
+      width: 100%; 
+      height: 100vh; 
+      background: #000; 
+      overflow: hidden; 
+      margin-top: 60px;
+    }
+    
+    /* Slides must be behind the overlay */
+    .slides-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    
+    .slide {
+      position: absolute; 
+      width: 100%; 
+      height: 100%;
+      opacity: 0; 
+      transition: opacity 1.8s ease-in-out;
+      background-size: cover; 
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    
+    .slide.active { 
+      opacity: 1; 
+    }
+    
+    /* Hero Overlay sitting ON TOP of slides */
+    .hero-overlay {
+      position: absolute; 
+      top: 0;
+      left: 0;
+      width: 100%; 
+      height: 100%;
+      background: linear-gradient(
+        to bottom, 
+        rgba(0, 26, 51, 0.4) 0%, 
+        rgba(0, 26, 51, 0.6) 50%, 
+        rgba(0, 26, 51, 0.8) 100%
+      );
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .hero-content {
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero-subtitle {
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      color: var(--aqua);
+      display: block;
+    }
+
+    .hero-title-main {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 35px;
+      letter-spacing: -2px;
+      color: white;
+      max-width: 900px;
+    }
+
+    .cta-elegant { 
+      background: var(--aqua); 
+      color: var(--deep-navy); 
+      padding: 22px 60px; 
+      border-radius: 2px;
+      text-decoration: none; 
+      font-weight: 700; 
+      font-size: 0.85rem;
+      text-transform: uppercase; 
+      letter-spacing: 3px;
+      transition: 0.4s;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(64, 224, 208, 0.3);
+    }
+    
+    .cta-elegant:hover { 
+      background: var(--white); 
+      color: var(--deep-navy); 
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(64, 224, 208, 0.5);
+    }
+
+    /* Section Styling */
+    .section { 
+      padding: 100px 10%; 
+      width: 100%;
+    }
+    
+    .section-title { 
+      font-size: 2.2rem; 
+      font-weight: 700; 
+      color: var(--deep-navy); 
+      margin-bottom: 60px; 
+      text-align: center; 
+      letter-spacing: -1px; 
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      margin-bottom: 80px;
+      width: 100%;
+    }
+
+    .service-card {
+      padding: 40px;
+      background: #f9f9f9;
+      border-left: 4px solid var(--aqua);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 15px;
+    }
+
+    /* Portfolio Grid */
+    .portfolio-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+      gap: 20px;
+      width: 100%;
+    }
+    
+    .portfolio-item { 
+      height: 400px; 
+      overflow: hidden; 
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    .portfolio-item img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      transition: 1s;
+    }
+    
+    .portfolio-item:hover img { 
+      transform: scale(1.05); 
+    }
+
+    /* Lightbox Styles */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.95);
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    .lightbox.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      height: auto;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #f1f1f1;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 2001;
+      transition: 0.3s;
+    }
+
+    .lightbox-close:hover {
+      color: var(--aqua);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Stats Bar */
+    .stats-bar { 
+      background: linear-gradient(135deg, var(--deep-navy) 0%, var(--pool-blue) 100%);
+      padding: 80px 10%; 
+      display: flex; 
+      justify-content: space-around; 
+      flex-wrap: wrap; 
+      text-align: center;
+      width: 100%;
+      gap: 40px;
+    }
+    
+    .stat-num { 
+      font-size: 3rem; 
+      font-weight: 800; 
+      color: var(--aqua); 
+      display: block; 
+    }
+    
+    .stat-text { 
+      font-size: 0.7rem; 
+      text-transform: uppercase; 
+      letter-spacing: 2px; 
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* Contact Section */
+    .contact-minimal { 
+      text-align: center; 
+      padding: 100px 10%; 
+      background: var(--deep-navy); 
+      color: white;
+      width: 100%;
+    }
+    
+    .contact-phone {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--aqua);
+      display: block;
+      margin: 30px 0;
+      text-decoration: none;
+    }
+
+    .whatsapp-link { 
+      background: var(--aqua);
+      color: var(--deep-navy);
+      padding: 20px 50px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.8rem;
+      display: inline-block;
+      transition: 0.3s;
+    }
+    
+    .whatsapp-link:hover { 
+      opacity: 0.8; 
+      transform: translateY(-5px);
+    }
+
+    footer { 
+      padding: 40px 10%; 
+      text-align: center; 
+      font-size: 0.7rem; 
+      color: #bbb; 
+      background: #000;
+      width: 100%;
+    }
+
+    .footer-credit {
+      color: #666;
+      font-size: 14px;
+      display: block;
+      margin-top: 10px;
+    }
+
+    /* Desktop - 1024px+ */
+    @media (max-width: 1024px) {
+      .navbar { padding: 12px 6%; }
+      .nav-links { gap: 25px; font-size: 0.75rem; }
+      .section { padding: 80px 6%; }
+      .services-grid { gap: 30px; }
+      .portfolio-grid { gap: 16px; }
+    }
+
+    /* Tablets - 768px to 1024px */
+    @media (max-width: 768px) {
+      .navbar { 
+        padding: 10px 4%; 
+      }
+      .logo-text { font-size: 1rem; }
+      .logo-img { height: 40px; }
+      .nav-links { 
+        display: none;
+      }
+      .hero-slider { margin-top: 50px; }
+      .hero-title-main { font-size: 1.8rem; margin-bottom: 25px; }
+      .hero-subtitle { font-size: 0.75rem; letter-spacing: 4px; }
+      .cta-elegant { padding: 16px 40px; font-size: 0.75rem; letter-spacing: 2px; }
+      .section { 
+        padding: 60px 4%;
+      }
+      .section-title { font-size: 1.8rem; margin-bottom: 40px; }
+      .services-grid { 
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+      .service-card { padding: 30px; }
+      .service-card h3 { font-size: 1.3rem; }
+      .portfolio-grid { 
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .portfolio-item { height: 300px; }
+      .stats-bar { 
+        padding: 60px 4%;
+        flex-direction: column;
+      }
+      .stat-num { font-size: 2.5rem; }
+      .contact-minimal { 
+        padding: 60px 4%;
+      }
+      .contact-minimal h2 { font-size: 1.8rem; }
+      .contact-phone { font-size: 1.5rem; }
+      .whatsapp-link { padding: 16px 35px; font-size: 0.75rem; }
+    }
+
+    /* Mobile - 480px to 768px */
+    @media (max-width: 480px) {
+      .navbar { padding: 8px 3%; }
+      .logo-wrapper { gap: 8px; }
+      .logo-text { font-size: 0.9rem; letter-spacing: 0.5px; }
+      .logo-img { height: 35px; }
+      .hero-slider { margin-top: 45px; }
+      .hero-title-main { 
+        font-size: 1.5rem; 
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+      .hero-subtitle { font-size: 0.65rem; letter-spacing: 3px; }
+      .cta-elegant { 
+        padding: 14px 30px; 
+        font-size: 0.7rem; 
+        letter-spacing: 1.5px;
+      }
+      .section { 
+        padding: 50px 3%;
+      }
+      .section-title { 
+        font-size: 1.5rem; 
+        margin-bottom: 30px;
+      }
+      .services-grid { 
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .service-card { 
+        padding: 20px; 
+        border-left-width: 3px;
+      }
+      .service-card h3 { font-size: 1.1rem; }
+      .service-card p { font-size: 0.9rem; }
+      .portfolio-grid { 
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .portfolio-item { height: 250px; }
+      .stats-bar { 
+        padding: 50px 3%;
+      }
+      .stat-num { font-size: 2rem; }
+      .stat-text { font-size: 0.65rem; }
+      .contact-minimal { 
+        padding: 50px 3%;
+      }
+      .contact-minimal h2 { font-size: 1.5rem; }
+      .contact-phone { font-size: 1.3rem; }
+      .whatsapp-link { 
+        padding: 14px 25px; 
+        font-size: 0.7rem;
+      }
+      footer { 
+        padding: 30px 3%;
+        font-size: 0.6rem;
+      }
+      .footer-credit { font-size: 11px; }
+      .lightbox-close {
+        font-size: 30px;
+        top: 15px;
+        right: 15px;
+      }
+    }
+
+    /* Small phones - 360px to 480px */
+    @media (max-width: 360px) {
+      .navbar { padding: 6px 2%; }
+      .logo-text { font-size: 0.8rem; }
+      .logo-img { height: 30px; }
+      .hero-title-main { font-size: 1.3rem; }
+      .hero-subtitle { font-size: 0.6rem; }
+      .cta-elegant { 
+        padding: 12px 20px; 
+        font-size: 0.65rem;
+      }
+      .section { padding: 40px 2%; }
+      .section-title { font-size: 1.3rem; margin-bottom: 25px; }
+      .service-card { padding: 15px; }
+      .service-card h3 { font-size: 1rem; }
+      .service-card p { font-size: 0.85rem; }
+      .portfolio-item { height: 200px; }
+      .stats-bar { padding: 40px 2%; }
+      .stat-num { font-size: 1.8rem; }
+      .contact-minimal { padding: 40px 2%; }
+      .contact-minimal h2 { font-size: 1.3rem; }
+      .contact-phone { font-size: 1.2rem; }
+      .whatsapp-link { padding: 12px 18px; font-size: 0.65rem; }
+      footer { padding: 20px 2%; }
+      .lightbox-close {
+        font-size: 25px;
+        top: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <main>
+   <nav class="navbar">
+    <div class="logo-wrapper"><img src="https://imgur.com/Prvugmr.png" alt="Lilo's Pools Logo" class="logo-img" loading="lazy" onerror="console.error('Logo failed to load:', this.src); this.style.background='#e5e7eb'; this.alt='Logo unavailable';">
+     <div class="logo-text">
+      LILO'S POOLS
+     </div>
+    </div>
+    <ul class="nav-links">
+     <li><a onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</a></li>
+     <li><a onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Services</a></li>
+     <li><a onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Our Work</a></li>
+     <li><a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a></li>
+    </ul>
+   </nav>
+   <section id="home" class="hero-slider">
+    <div class="slides-container">
+     <div class="slide active" style="background-image: url('https://i.imgur.com/IWpp6WA.jpg');"></div>
+     <div class="slide" style="background-image: url('https://i.imgur.com/4AEZY35.jpg');"></div>
+     <div class="slide" style="background-image: url('https://i.imgur.com/rK1UFJW.jpg');"></div>
+     <div class="slide" style="background-image: url('https://i.imgur.com/2inBjZ4.jpg');"></div>
+    </div>
+    <div class="hero-overlay">
+     <div class="hero-content"><span class="hero-subtitle">Precision • Quality • Relaxation</span>
+      <h1 class="hero-title-main">Zimbabwe's Premier <br>
+        Pool Sanctuary Architects</h1><a href="https://wa.me/48664581675?text=Hi%20Lilo's%20Pools!%20I'd%20like%20to%20get%20a%20quote%20for%20my%20pool%20project." class="cta-elegant" target="_blank" rel="noopener noreferrer">Get Quote Now</a>
+     </div>
+    </div>
+   </section>
+   <section id="services" class="section">
+    <h2 class="section-title" id="services-title">Our Services</h2>
+    <div class="services-grid">
+     <div class="service-card">
+      <h3 id="service-one-title">Custom Pool Design</h3>
+      <p id="service-one-desc">Bespoke architectural designs tailored to your space and vision. Modern geometric forms or organic naturalistic designs—we create timeless spaces.</p>
+     </div>
+     <div class="service-card">
+      <h3 id="service-two-title">Premium Installation</h3>
+      <p id="service-two-desc">Expert construction using international standards and local expertise. From foundations to finishing touches, precision engineering at every step.</p>
+     </div>
+     <div class="service-card">
+      <h3 id="service-three-title">Renovation &amp; Restoration</h3>
+      <p id="service-three-desc">Transform dated pools into contemporary masterpieces. Modernization, upgrades, and complete resurfacing with cutting-edge technology.</p>
+     </div>
+     <div class="service-card">
+      <h3 id="service-four-title">Pool Maintenance</h3>
+      <p id="service-four-desc">Comprehensive maintenance and care services to keep your pool pristine year-round. Regular cleaning, chemical balancing, and equipment servicing.</p>
+     </div>
+    </div>
+   </section>
+   <section id="portfolio" class="section">
+    <h2 class="section-title" id="portfolio-title">Our Work</h2>
+    <div class="portfolio-grid">
+     <div class="portfolio-item">
+      <img loading="lazy" src="https://i.imgur.com/IWpp6WA.jpg" alt="Pool project 1" class="clickable-img" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb'; this.alt='Image unavailable';">
+     </div>
+     <div class="portfolio-item">
+      <img loading="lazy" src="https://i.imgur.com/4AEZY35.jpg" alt="Pool project 2" class="clickable-img" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb'; this.alt='Image unavailable';">
+     </div>
+     <div class="portfolio-item">
+      <img loading="lazy" src="https://i.imgur.com/rK1UFJW.jpg" alt="Pool project 3" class="clickable-img" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb'; this.alt='Image unavailable';">
+     </div>
+     <div class="portfolio-item">
+      <img loading="lazy" src="https://i.imgur.com/2inBjZ4.jpg" alt="Pool project 4" class="clickable-img" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb'; this.alt='Image unavailable';">
+     </div>
+     <div class="portfolio-item">
+      <img loading="lazy" src="https://i.imgur.com/jZLklO1.jpg" alt="Pool project 5" class="clickable-img" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb'; this.alt='Image unavailable';">
+     </div>
+     <div class="portfolio-item">
+      <img loading="lazy" src="https://i.imgur.com/OHLLf4R.jpg" alt="Pool project 6" class="clickable-img" onerror="console.error('Image failed to load:', this.src); this.style.background='#e5e7eb'; this.alt='Image unavailable';">
+     </div>
+    </div>
+   </section>
+   <div class="stats-bar">
+    <div>
+     <span class="stat-num">130+</span> <span class="stat-text">Installations</span>
+    </div>
+    <div>
+     <span class="stat-num">24h</span> <span class="stat-text">Response Time</span>
+    </div>
+    <div>
+     <span class="stat-num">ZIM</span> <span class="stat-text">Built &amp; Owned</span>
+    </div>
+   </div>
+   <section id="contact" class="contact-minimal"><span class="hero-subtitle" style="margin-bottom: 20px; display: block;">Connect With Us</span>
+    <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; color: #ffffff;" id="contact-title">Start your sanctuary journey.</h2><a href="tel:+48664581675" class="contact-phone">+48 664 581 675</a> <a href="https://wa.me/48664581675?text=Hi%20Lilo's%20Pools!%20I'd%20like%20to%20get%20a%20quote%20for%20my%20pool%20project." class="whatsapp-link" target="_blank" rel="noopener noreferrer">WhatsApp Us Now</a>
+   </section>
+   <footer>
+    © 2026 LILO'S POOLS — Zimbabwe's Premier Pool Architects <br><span class="footer-credit">Developed by Zimweblify</span>
+   </footer><!-- Lightbox Modal -->
+   <div id="lightbox" class="lightbox">
+    <div class="lightbox-content"><span class="lightbox-close">×</span> <img id="lightbox-img" src="" alt="" class="lightbox-img">
+    </div>
+   </div>
+  </main>
+  <script>
+    const defaultConfig = {
+      portfolio_title: "Our Work",
+      services_title: "Our Services",
+      contact_title: "Start your sanctuary journey."
+    };
+
+    let config = { ...defaultConfig };
+
+    async function initializeSDK() {
+      if (window.elementSdk) {
+        await window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: (newConfig) => {
+            config = newConfig;
+            updateUIFromConfig();
+          }
+        });
+        updateUIFromConfig();
+      }
+    }
+
+    function updateUIFromConfig() {
+      document.getElementById('services-title').textContent = config.services_title || defaultConfig.services_title;
+      document.getElementById('portfolio-title').textContent = config.portfolio_title || defaultConfig.portfolio_title;
+      document.getElementById('contact-title').textContent = config.contact_title || defaultConfig.contact_title;
+    }
+
+    // Hero Slider Logic
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    function nextSlide() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+    setInterval(nextSlide, 5000);
+
+    // Lightbox Logic
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.querySelector('.lightbox-close');
+    const clickableImages = document.querySelectorAll('.clickable-img');
+
+    clickableImages.forEach(img => {
+      img.addEventListener('click', function() {
+        lightbox.classList.add('active');
+        lightboxImg.src = this.src;
+        lightboxImg.alt = this.alt;
+      });
+    });
+
+    lightboxClose.addEventListener('click', function() {
+      lightbox.classList.remove('active');
+    });
+
+    lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('active');
+      }
+    });
+
+    // Close lightbox on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('active');
+      }
+    });
+
+    initializeSDK();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cc71af2b11e1170',t:'MTc3MDg0NzA4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
