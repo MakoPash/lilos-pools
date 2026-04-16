@@ -398,6 +398,13 @@
             margin-top: 10px;
         }
 
+        /* Social Icons in Navbar adjustment */
+        .social-nav {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
         /* Desktop - 1024px+ */
         @media (max-width: 1024px) {
             .navbar { padding: 12px 6%; }
@@ -514,37 +521,6 @@
                 right: 15px;
             }
         }
-
-        /* Small phones - 360px to 480px */
-        @media (max-width: 360px) {
-            .navbar { padding: 6px 2%; }
-            .logo-text { font-size: 0.8rem; }
-            .logo-img { height: 30px; }
-            .hero-title-main { font-size: 1.3rem; }
-            .hero-subtitle { font-size: 0.6rem; }
-            .cta-elegant { 
-                padding: 12px 20px; 
-                font-size: 0.65rem;
-            }
-            .section { padding: 40px 2%; }
-            .section-title { font-size: 1.3rem; margin-bottom: 25px; }
-            .service-card { padding: 15px; }
-            .service-card h3 { font-size: 1rem; }
-            .service-card p { font-size: 0.85rem; }
-            .portfolio-item { height: 200px; }
-            .stats-bar { padding: 40px 2%; }
-            .stat-num { font-size: 1.8rem; }
-            .contact-minimal { padding: 40px 2%; }
-            .contact-minimal h2 { font-size: 1.3rem; }
-            .contact-phone { font-size: 1.2rem; }
-            .whatsapp-link { padding: 12px 18px; font-size: 0.65rem; }
-            footer { padding: 20px 2%; }
-            .lightbox-close {
-                font-size: 25px;
-                top: 10px;
-                right: 10px;
-            }
-        }
   </style>
   <style>@view-transition { navigation: auto; }</style>
   <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
@@ -563,6 +539,8 @@
      <li><a onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Services</a></li>
      <li><a onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">Our Work</a></li>
      <li><a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a></li>
+     <li><a href="https://www.facebook.com/Lilospools" target="_blank">FB</a></li>
+     <li><a href="https://www.instagram.com/lilos_pools?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">IG</a></li>
     </ul>
    </nav>
    <section id="home" class="hero-slider">
@@ -575,7 +553,7 @@
     <div class="hero-overlay">
      <div class="hero-content"><span class="hero-subtitle">Precision • Quality • Relaxation</span>
       <h1 class="hero-title-main">Zimbabwe's Premier <br>
-        Pool Sanctuary Architects</h1><a href="https://wa.me/48664581675?text=Hi%20Lilo's%20Pools!%20I'd%20like%20to%20get%20a%20quote%20for%20my%20pool%20project." class="cta-elegant" target="_blank" rel="noopener noreferrer">Get Quote Now</a>
+        Pool Sanctuary Architects</h1><a href="https://wa.me/263787627290?text=Hi%20Lilo's%20Pools!%20I'd%20like%20to%20get%20a%20quote%20for%20my%20pool%20project." class="cta-elegant" target="_blank" rel="noopener noreferrer">Get Quote Now</a>
      </div>
     </div>
    </section>
@@ -635,7 +613,11 @@
     </div>
    </div>
    <section id="contact" class="contact-minimal"><span class="hero-subtitle" style="margin-bottom: 20px; display: block;">Connect With Us</span>
-    <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; color: #ffffff;" id="contact-title">Start your sanctuary journey.</h2><a href="tel:+48664581675" class="contact-phone">+48 664 581 675</a> <a href="https://wa.me/48664581675?text=Hi%20Lilo's%20Pools!%20I'd%20like%20to%20get%20a%20quote%20for%20my%20pool%20project." class="whatsapp-link" target="_blank" rel="noopener noreferrer">WhatsApp Us Now</a>
+    <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; color: #ffffff;" id="contact-title">Start your sanctuary journey.</h2><a href="tel:+263787627290" class="contact-phone">+263 78 762 7290</a> <a href="https://wa.me/263787627290?text=Hi%20Lilo's%20Pools!%20I'd%20like%20to%20get%20a%20quote%20for%20my%20pool%20project." class="whatsapp-link" target="_blank" rel="noopener noreferrer">WhatsApp Us Now</a>
+    <div style="margin-top: 30px; display: flex; justify-content: center; gap: 20px;">
+        <a href="https://www.facebook.com/Lilospools" target="_blank" style="color: white; text-decoration: none; font-size: 0.8rem; letter-spacing: 2px;">FACEBOOK</a>
+        <a href="https://www.instagram.com/lilos_pools?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" style="color: white; text-decoration: none; font-size: 0.8rem; letter-spacing: 2px;">INSTAGRAM</a>
+    </div>
    </section>
    <footer>
     © 2026 LILO'S POOLS — Zimbabwe's Premier Pool Architects <br><span class="footer-credit">Developed by Zimweblify</span>
